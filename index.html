@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090b14" />
+    <meta name="description" content="ImagineFlow is a browser-based AI image studio for turning prompts into visual ideas." />
+    <title>ImagineFlow — AI Image Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      window.tailwind = { config: {
+        darkMode: "class",
+        theme: { extend: { fontFamily: { sans: ["DM Sans", "sans-serif"], display: ["Manrope", "sans-serif"] } } }
+      } };
+    </script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell space-y-5">
+      <header class="panel sticky top-2 z-30 flex items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="brand-mark w-11 h-11 rounded-[15px] grid place-items-center shrink-0" aria-label="ImagineFlow logo">
+            <i data-lucide="sparkles" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-[16px] sm:text-lg font-extrabold tracking-tight">ImagineFlow</h1>
+              <span id="envBadge" class="badge">Studio</span>
+            </div>
+            <p class="header-sub text-[11px] muted">Your creative space, powered by Pollinations</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="themeToggleBtn" class="subpanel icon-button muted hover:text-current" aria-label="Toggle theme">
+            <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+          <button id="fullscreenBtn" class="primary rounded-xl h-10 px-3 sm:px-4 flex items-center gap-2 text-xs font-bold">
+            <i id="fullscreenIcon" data-lucide="maximize-2" class="w-4 h-4"></i>
+            <span id="fullscreenLabel">Expand</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="tgHalfBanner" class="hidden subpanel px-4 py-3 flex items-center justify-between gap-3 text-xs telegram-banner">
+        <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i> Telegram compact view is active.</span>
+        <button id="tgExpandInlineBtn" class="font-bold underline underline-offset-4 accent-text">Expand</button>
+      </div>
+
+      <section class="flex flex-wrap items-end justify-between gap-3" aria-labelledby="pageTitle">
+        <div>
+          <p class="section-label mb-1">AI creative workspace</p>
+          <h2 id="pageTitle" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Turn ideas into <span class="accent-text">visuals.</span></h2>
+          <p class="muted text-sm mt-1">Describe it. Tune it. Generate it.</p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] muted"><span class="online-dot"></span> Image studio <span class="opacity-40">•</span> Browser based</div>
+      </section>
+
+      <main class="workspace grid grid-cols-12 gap-5 items-start">
+        <section class="panel col-span-5 p-4 sm:p-5 space-y-5" aria-labelledby="promptHeading">
+          <div class="flex items-center justify-between">
+            <div><p class="section-label">01 / Describe</p><h3 id="promptHeading" class="font-display font-bold text-base mt-1">Your prompt</h3></div>
+            <button id="clearPromptBtn" class="muted hover:text-rose-400 text-xs flex items-center gap-1"><i data-lucide="x" class="w-3 h-3"></i> Clear</button>
+          </div>
+          <div class="space-y-2">
+            <label class="sr-only" for="promptInput">Image prompt</label>
+            <textarea id="promptInput" rows="5" maxlength="1500" class="field p-3.5 text-sm leading-6 resize-y min-h-[120px]" placeholder="A cinematic editorial photograph of a quiet Tokyo street at blue hour, soft rain reflections, atmospheric lighting..."></textarea>
+            <div class="flex items-center justify-between text-[10px] muted"><span>Be descriptive for more intentional results.</span><span id="promptCount">0 / 1500</span></div>
+          </div>
+          <div class="space-y-2">
+            <p class="section-label">Try a starting point</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="chip px-3 py-2 text-[11px]" data-sample="A cinematic cyberpunk street at night, neon signs, wet reflections, atmospheric lighting">Cyberpunk</button>
+              <button class="chip px-3 py-2 text-[11px]" data-sample="A cozy mountain cabin in fresh snowfall, warm window glow, peaceful winter landscape">Cozy cabin</button>
+              <button class="chip px-3 py-2 text-[11px]" data-sample="Minimal geometric golden phoenix emblem, refined vector logo, deep navy background">Minimal logo</button>
+              <button class="chip px-3 py-2 text-[11px]" data-sample="A charming 3D clay astronaut cat floating in a colorful outer space scene">3D character</button>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div><p class="section-label">02 / Configure</p><h3 class="font-display font-bold text-base mt-1">Generation settings</h3></div>
+              <span class="small-badge">Advanced</span>
+            </div>
+            <label class="block space-y-2">
+              <span class="text-xs font-semibold">AI model</span>
+              <select id="modelSelect" class="field px-3 py-3 text-sm">
+                <option value="flux" data-hint="Balanced quality and detail">Flux — Balanced</option>
+                <option value="turbo" data-hint="Optimized for speed">Turbo — Fast</option>
+                <option value="flux-realism" data-hint="Photographic visual style">Flux Realism</option>
+                <option value="flux-anime" data-hint="Anime and illustration style">Flux Anime</option>
+                <option value="flux-3d" data-hint="Dimensional 3D aesthetic">Flux 3D</option>
+                <option value="any-dark" data-hint="Moody, dark visual aesthetic">Any Dark</option>
+              </select>
+              <span id="modelHint" class="block text-[10px] muted">Balanced quality and detail</span>
+            </label>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center"><span class="text-xs font-semibold">Aspect ratio &amp; size</span><span id="sizeReadout" class="text-[10px] font-mono accent-text">768 × 768</span></div>
+              <div id="ratioGrid" class="grid grid-cols-3 gap-2">
+                <button class="chip active py-2.5 text-center" data-w="768" data-h="768"><b class="block text-xs">1:1</b><span class="text-[9px] opacity-70">768 · Fast</span></button>
+                <button class="chip py-2.5 text-center" data-w="1024" data-h="1024"><b class="block text-xs">1:1 HD</b><span class="text-[9px] opacity-70">1024</span></button>
+                <button class="chip py-2.5 text-center" data-w="1280" data-h="720"><b class="block text-xs">16:9</b><span class="text-[9px] opacity-70">Landscape</span></button>
+                <button class="chip py-2.5 text-center" data-w="720" data-h="1280"><b class="block text-xs">9:16</b><span class="text-[9px] opacity-70">Portrait</span></button>
+                <button class="chip py-2.5 text-center" data-w="1024" data-h="768"><b class="block text-xs">4:3</b><span class="text-[9px] opacity-70">Classic</span></button>
+                <button class="chip py-2.5 text-center" data-w="768" data-h="1024"><b class="block text-xs">3:4</b><span class="text-[9px] opacity-70">Portrait</span></button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="space-y-1"><span class="text-[10px] muted">Width (px)</span><input id="widthInput" class="field px-3 py-2.5 text-sm font-mono" type="number" min="64" max="2048" step="16" value="768"></label>
+                <label class="space-y-1"><span class="text-[10px] muted">Height (px)</span><input id="heightInput" class="field px-3 py-2.5 text-sm font-mono" type="number" min="64" max="2048" step="16" value="768"></label>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button id="noLogoToggle" role="switch" aria-checked="true" class="subpanel w-full px-3 py-3 flex items-center justify-between text-left"><span><b class="block text-xs">Remove watermark</b><small class="muted text-[10px]">Request nologo=true</small></span><span id="noLogoTrack" class="toggle on"></span></button>
+              <button id="enhanceToggle" role="switch" aria-checked="false" class="subpanel w-full px-3 py-3 flex items-center justify-between text-left"><span><b class="block text-xs">Enhance prompt</b><small class="muted text-[10px]">Let the service enrich prompt details</small></span><span id="enhanceTrack" class="toggle"></span></button>
+            </div>
+            <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+              <label class="space-y-1"><span class="text-[10px] muted">Seed <span class="opacity-60">(optional)</span></span><input id="seedInput" type="number" class="field px-3 py-2.5 text-sm font-mono" placeholder="Random seed"></label>
+              <button id="randomSeedBtn" class="subpanel h-[42px] px-3 text-xs font-semibold flex items-center gap-2 muted hover:text-current"><i data-lucide="dices" class="w-4 h-4"></i> Random</button>
+            </div>
+          </div>
+          <button id="generateBtn" class="primary w-full rounded-xl py-3.5 text-white text-sm font-bold flex items-center justify-center gap-2"><i id="generateIcon" data-lucide="sparkles" class="w-4 h-4"></i><span id="generateLabel">Generate image</span></button>
+          <div class="subpanel p-3 flex items-center gap-2 min-w-0"><i data-lucide="link-2" class="w-4 h-4 muted shrink-0"></i><code id="urlPreview" class="text-[10px] muted truncate flex-1">Image URL preview appears here</code><button id="copyUrlBtn" class="copy-button">Copy</button></div>
+        </section>
+
+        <section class="col-span-7 space-y-5 min-w-0" aria-labelledby="canvasHeading">
+          <div class="panel p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2"><div><p class="section-label">03 / Create</p><h3 id="canvasHeading" class="font-display font-bold text-base mt-1">Canvas preview</h3></div><span id="statusBadge" class="status-badge">Ready</span></div>
+            <div id="stage" class="stage">
+              <div id="emptyState" class="px-6 py-12 text-center max-w-sm">
+                <div class="empty-icon"><i data-lucide="image-plus" class="w-7 h-7"></i></div>
+                <h4 class="font-display font-bold text-base">Your next idea starts here</h4>
+                <p class="muted text-xs leading-5 mt-2">Add a prompt, choose your settings and generate your first image. Your creation will appear in this canvas.</p>
+              </div>
+              <div id="loadingState" class="hidden absolute inset-0 skeleton z-10 flex flex-col items-center justify-center text-center p-6">
+                <div class="spinner"></div><b class="text-sm">Creating your image</b><span class="muted text-xs mt-1">This can take a little while</span><span id="timerText" class="text-xs font-mono mt-3 accent-text">0.0s</span>
+              </div>
+              <div id="errorState" class="hidden px-6 py-12 text-center max-w-sm">
+                <div class="error-icon"><i data-lucide="image-off" class="w-6 h-6"></i></div>
+                <b class="text-sm">We couldn't load this image</b>
+                <p class="muted text-xs mt-2 leading-5">Check your connection and try again. The image service may also be temporarily busy.</p>
+                <button id="retryBtn" class="retry-button">Try again</button>
+              </div>
+              <img id="resultImage" class="hidden" alt="Generated AI artwork">
+            </div>
+            <div id="actionBar" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="downloadBtn" class="chip py-3 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download</button>
+              <button id="openNewBtn" class="chip py-3 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i> Open link</button>
+              <button id="copyResultUrlBtn" class="chip py-3 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> Copy URL</button>
+              <button id="regenBtn" class="chip py-3 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i> New seed</button>
+            </div>
+            <div id="metaRow" class="hidden flex flex-wrap gap-2"><span id="metaModel" class="subpanel metadata"></span><span id="metaSize" class="subpanel metadata"></span><span id="metaLogo" class="subpanel metadata"></span><span id="metaSeed" class="subpanel metadata"></span></div>
+          </div>
+          <div id="historySection" class="hidden panel p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between"><div><p class="section-label">Your workspace</p><h3 class="font-display font-bold text-base mt-1">Recent creations</h3></div><button id="clearHistoryBtn" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">Clear history</button></div>
+            <div id="historyStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+          <div class="flex items-center justify-between px-1 text-[10px] muted"><span>ImagineFlow Studio</span><span>Images served by Pollinations.ai</span></div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite" class="hidden toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl text-xs font-semibold shadow-2xl"> </div>
+  </body>
+</html>
