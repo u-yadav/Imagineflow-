@@ -26,6 +26,10 @@ Then visit `http://localhost:8000`.
 
 GitHub Pages will publish the site at `https://<owner>.github.io/<repository>/`.
 
+## Telegram bot
+
+The Cloud Run webhook bot is maintained separately in [`telegram-bot/`](telegram-bot/README.md). It uses the project website as its Mini App URL by default.
+
 ## Project layout
 
 ```text
@@ -33,6 +37,10 @@ GitHub Pages will publish the site at `https://<owner>.github.io/<repository>/`.
 ├── assets/
 │   ├── css/styles.css
 │   └── js/app.js
+├── telegram-bot/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── telegram_bot/
 ├── index.html
 └── README.md
 ```
