@@ -196,8 +196,13 @@
   }
 
   function syncFullscreenUi() {
-    elements.fullscreenLabel.textContent = state.isFullscreen ? "Exit full" : "Expand";
-    elements.fullscreenIcon.setAttribute("data-lucide", state.isFullscreen ? "minimize-2" : "maximize-2");
+    const shouldShow = isTelegram && !state.isFullscreen;
+    elements.fullscreen.classList.toggle("visible", shouldShow);
+    elements.fullscreen.hidden = !shouldShow;
+    elements.fullscreenLabel.textContent = "Expand";
+    elements.fullscreenIcon.setAttribute("data-lucide", "maximize-2");
+    elements.fullscreen.setAttribute("aria-label", "Enter fullscreen");
+    elements.fullscreen.setAttribute("title", "Enter fullscreen");
     elements.banner.classList.toggle("hidden", !isTelegram || state.isFullscreen);
     renderIcons();
   }

@@ -52,7 +52,10 @@ body::before {
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, .08); }
 .subpanel { background: var(--panel2); border: 1px solid var(--line); border-radius: 13px; }
 .muted { color: var(--muted); }
-.brand-mark { display: grid; place-items: center; color: #c9c1ff; background: linear-gradient(145deg, rgba(139, 124, 255, .2), rgba(66, 217, 232, .09)); border: 1px solid rgba(183, 174, 255, .28); box-shadow: 0 8px 25px rgba(109, 93, 252, .22), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.brand-mark { display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, rgba(139, 124, 255, .2), rgba(66, 217, 232, .09)); border: 1px solid rgba(183, 174, 255, .28); box-shadow: 0 8px 25px rgba(109, 93, 252, .22), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+.fullscreen-control { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--muted); box-shadow: none; }
+.fullscreen-control.visible { display: flex; }
 .badge, .small-badge { border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 4px 8px; text-transform: uppercase; }
 .small-badge { border-radius: 8px; font-size: 10px; letter-spacing: 0; text-transform: none; }
 .icon-button { display: grid; width: 40px; height: 40px; place-items: center; }

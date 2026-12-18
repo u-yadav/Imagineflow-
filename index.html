@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090b14" />
     <meta name="description" content="ImagineFlow is a browser-based AI image studio for turning prompts into visual ideas." />
+    <link rel="icon" href="./assets/images/imagineflow-logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/images/imagineflow-logo.svg" />
     <title>ImagineFlow — AI Image Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +28,7 @@
       <header class="panel sticky top-2 z-30 flex items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-3 min-w-0">
           <div class="brand-mark w-11 h-11 rounded-[15px] grid place-items-center shrink-0" aria-label="ImagineFlow logo">
-            <i data-lucide="sparkles" class="w-6 h-6" aria-hidden="true"></i>
+            <img src="./assets/images/imagineflow-logo.svg" alt="" class="w-10 h-10" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -40,9 +42,9 @@
           <button id="themeToggleBtn" class="subpanel icon-button muted hover:text-current" aria-label="Toggle theme">
             <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
           </button>
-          <button id="fullscreenBtn" class="primary rounded-xl h-10 px-3 sm:px-4 flex items-center gap-2 text-xs font-bold">
-            <i id="fullscreenIcon" data-lucide="maximize-2" class="w-4 h-4"></i>
-            <span id="fullscreenLabel">Expand</span>
+          <button id="fullscreenBtn" class="fullscreen-control" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <i id="fullscreenIcon" data-lucide="maximize-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span id="fullscreenLabel" class="sr-only">Expand</span>
           </button>
         </div>
       </header>
